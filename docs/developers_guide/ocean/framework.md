@@ -549,6 +549,12 @@ refinement_factors = 4., 2., 1., 0.5
 # time integrator: {'RK4', 'split_explicit', 'unsplit_explicit'}
 time_integrator = RK4
 
+# Omega only: the SUNDIALS method (e.g. 'RK4') that Omega's Sundials time
+# stepper takes steps with in place of the Omega scheme for time_integrator,
+# or None to use Omega's own time stepper.  time_integrator still sets the
+# time step, and is still the time integrator for MPAS-Ocean.
+sundials_method = None
+
 # RK4 time step per resolution (s/km), since dt is proportional to resolution
 rk4_dt_per_km = 3.0
 
@@ -586,6 +592,9 @@ size). For split time integrators, `btr_dt_per_km` will be used to compute the
 barotropic time step in a similar way; the unsplit scheme
 (`unsplit_explicit`, which Omega calls `UnsplitRK2`) sets the split factor to
 zero and skips the barotropic subcycle, so it does not read this value.
+With Omega, setting `sundials_method` to a SUNDIALS method such as `RK4` runs
+Omega's `Sundials` time stepper with that `Method` instead of the Omega scheme
+for `time_integrator`, which still sets the time step.
 The `run_duration` and `output_interval` are typically the same and are
 specified in hours.
 

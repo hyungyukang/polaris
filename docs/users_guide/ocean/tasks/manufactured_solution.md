@@ -199,3 +199,8 @@ The `rk4/convergence_both/default` task is the same as `convergence_both` in
 the {ref}`ocean-manufactured-solution-default` case except that it uses the
 `RK4` time integrator, with a time step of `dt_per_km`.  It has its own config
 file in the `rk4` directory.
+
+With Omega, the RK4 steps are taken by Omega's `Sundials` time stepper with
+`Method: RK4`, rather than by `RungeKutta4`, so the task needs an Omega build
+with SUNDIALS. This is set by `sundials_method` in `[convergence_forward]`;
+`sundials_method = None` goes back to `RungeKutta4`. MPAS-Ocean is unaffected.

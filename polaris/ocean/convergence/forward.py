@@ -188,7 +188,11 @@ class ConvergenceForward(OceanModelStep):
             ]
         )
         model = config.get('ocean', 'model')
-        if model == 'omega':
+        sundials_method = section.get('sundials_method')
+        use_sundials = model == 'omega' and sundials_method != 'None'
+        if use_sundials:
+            time_integrator = 'Sundials'
+        elif model == 'omega':
             if time_integrator in time_integrator_map.keys():
                 time_integrator = time_integrator_map[time_integrator]
             else:
@@ -214,3 +218,9 @@ class ConvergenceForward(OceanModelStep):
             self.yaml_filename,
             template_replacements=replacements,
         )
+        if use_sundials:
+            self.add_yaml_file(
+                'polaris.ocean.convergence',
+                'sundials.yaml',
+                template_replacements=dict(sundials_method=sundials_method),
+            )
