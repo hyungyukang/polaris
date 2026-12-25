@@ -14,6 +14,7 @@ from polaris.tasks.ocean.ice_shelf_2d import add_ice_shelf_2d_tasks
 from polaris.tasks.ocean.inertial_gravity_wave import (
     add_inertial_gravity_wave_tasks as add_inertial_gravity_wave_tasks,
 )
+from polaris.tasks.ocean.internal_tide import add_internal_tide_tasks
 from polaris.tasks.ocean.internal_wave import add_internal_wave_tasks
 from polaris.tasks.ocean.isomip_plus import add_isomip_plus_tasks
 from polaris.tasks.ocean.manufactured_solution import (
@@ -46,6 +47,7 @@ def add_ocean_tasks(component):
     add_horiz_press_grad_tasks(component=component)
     add_ice_shelf_2d_tasks(component=component)
     add_inertial_gravity_wave_tasks(component=component)
+    add_internal_tide_tasks(component=component)
     add_internal_wave_tasks(component=component)
     add_isomip_plus_tasks(component=component, mesh_type='planar')
     add_manufactured_solution_tasks(component=component)

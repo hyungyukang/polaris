@@ -1,0 +1,80 @@
+ocean:
+  time_management:
+    config_stop_time: none
+    config_run_duration: {{ run_duration }}
+  time_integration:
+    config_dt: {{ dt }}
+    config_time_integrator: {{ time_integrator }}
+  split_explicit_ts:
+    config_btr_dt: {{ btr_dt }}
+  hmix_del2:
+    config_use_mom_del2: false
+    config_use_tracer_del2: false
+  hmix_del4:
+    config_use_mom_del4: true
+    config_mom_del4: {{ nu4 }}
+    config_use_tracer_del4: false
+  cvmix:
+    config_use_cvmix_kpp: false
+    config_use_cvmix_convection: false
+    config_use_cvmix_shear: false
+  advection:
+    config_horiz_tracer_adv_order: 3
+    config_vert_tracer_adv_flux_order: 3
+  # no vertical mixing and no bottom drag
+  debug:
+    config_disable_vel_vmix: true
+    config_disable_tr_vmix: true
+    config_disable_vel_explicit_bottom_drag: true
+
+mpas-ocean:
+  io:
+    config_write_output_on_startup: false
+  bottom_drag:
+    config_bottom_drag_mode: implicit
+    config_implicit_bottom_drag_type: constant
+    config_implicit_constant_bottom_drag_coeff: 0.0
+  # only the top layer moves with the sea surface, as in the initial condition
+  ALE_vertical_grid:
+    config_vert_coord_movement: fixed
+  # vertical mixing is off, so its coefficients and the terms of the tracer
+  # budgets are not needed
+  cvmix:
+    config_use_cvmix: false
+  debug:
+    config_compute_active_tracer_budgets: false
+  streams:
+    restart: {}
+    output:
+      type: output
+      filename_template: output.nc
+      output_interval: {{ output_interval }}
+      clobber_mode: truncate
+      contents:
+      - xtime
+      - normalVelocity
+      - layerThickness
+      - ssh
+      - daysSinceStartOfSim
+
+Omega:
+  Tendencies:
+    KPPNonLocalTracerFluxTendencyEnable: false
+    KPPNonLocalTracerDiagnosticsEnable: false
+  IOStreams:
+    History:
+      UsePointerFile: false
+      Filename: output.nc
+      FileFreq: 9999
+      FileFreqUnits: years
+      Mode: write
+      IfExists: append
+      Precision: double
+      Freq: {{ output_freq }}
+      FreqUnits: seconds
+      UseStartEnd: false
+      Contents:
+        - SshCell
+        - NormalVelocity
+        - PseudoThickness
+        - SpecVol

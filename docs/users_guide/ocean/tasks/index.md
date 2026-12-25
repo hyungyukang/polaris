@@ -20,6 +20,7 @@ horiz_press_grad
 divergent_2d
 ice_shelf_2d
 inertial_gravity_wave
+internal_tide
 internal_wave
 manufactured_solution
 merry_go_round

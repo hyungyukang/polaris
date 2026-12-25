@@ -498,6 +498,31 @@
    viz.Viz.run
 ```
 
+### internal_tide
+
+```{eval-rst}
+.. currentmodule:: polaris.tasks.ocean.internal_tide
+
+.. autosummary::
+   :toctree: generated/
+
+   add_internal_tide_tasks
+
+   InternalTide
+
+   init.Init
+   init.Init.setup
+   init.Init.run
+
+   forward.Forward
+   forward.Forward.compute_cell_count
+   forward.Forward.runtime_setup
+   forward.Forward.dynamic_model_config
+
+   analysis.Analysis
+   analysis.Analysis.run
+```
+
 ### internal_wave
 
 ```{eval-rst}
